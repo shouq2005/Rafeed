@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفيد - إدارة الحجاج</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/pilgrims.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">رفـ<span>يـد</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>تتبع الحجاج</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="alerts.html" class="nav-link">
+                        <i class="fas fa-bell"></i>
+                        <span>التنبيهات</span>
+                        <span class="nav-badge">3</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="rfid.html" class="nav-link">
+                        <i class="fas fa-id-card"></i>
+                        <span>قراءة RFID</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="pilgrims.html" class="nav-link active">
+                        <i class="fas fa-users"></i>
+                        <span>إدارة الحجاج</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير والإحصائيات</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="medical.html" class="nav-link">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>الخدمات الطبية</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="translation.html" class="nav-link">
+                        <i class="fas fa-language"></i>
+                        <span>الترجمة</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">م</div>
+                    <div class="user-details">
+                        <h4>مدير النظام</h4>
+                        <span>مشرف عام</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay"></div>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-right">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="بحث عن حاج..." id="searchInput">
+                    </div>
+                </div>
+                <div class="header-left">
+                    <button class="icon-btn theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="icon-btn notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="icon-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1><i class="fas fa-users"></i> إدارة الحجاج</h1>
+                        <p>قاعدة بيانات شاملة لجميع الحجاج</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="importBtn">
+                            <i class="fas fa-file-import"></i>
+                            استيراد
+                        </button>
+                        <button class="btn btn-outline" id="exportBtn">
+                            <i class="fas fa-file-export"></i>
+                            تصدير
+                        </button>
+                        <button class="btn btn-primary" id="addPilgrimBtn">
+                            <i class="fas fa-plus"></i>
+                            إضافة حاج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-row">
+                    <div class="stat-box primary">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">15,847</div>
+                            <div class="stat-label">إجمالي الحجاج</div>
+                        </div>
+                    </div>
+                    <div class="stat-box success">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">14,523</div>
+                            <div class="stat-label">نشطين</div>
+                        </div>
+                    </div>
+                    <div class="stat-box warning">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">1,124</div>
+                            <div class="stat-label">قيد المعالجة</div>
+                        </div>
+                    </div>
+                    <div class="stat-box danger">
+                        <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="stat-info">
+                            <div class="stat-number">200</div>
+                            <div class="stat-label">تنبيهات نشطة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="filters-panel">
+                    <div class="filter-group">
+                        <label><i class="fas fa-filter"></i> الحالة</label>
+                        <select id="statusFilter">
+                            <option value="all">جميع الحالات</option>
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                            <option value="pending">قيد المراجعة</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-flag"></i> الجنسية</label>
+                        <select id="nationalityFilter">
+                            <option value="all">جميع الجنسيات</option>
+                            <option value="sa">السعودية</option>
+                            <option value="eg">مصر</option>
+                            <option value="pk">باكستان</option>
+                            <option value="id">إندونيسيا</option>
+                            <option value="in">الهند</option>
+                            <option value="bd">بنجلاديش</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-venus-mars"></i> الجنس</label>
+                        <select id="genderFilter">
+                            <option value="all">الجميع</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label><i class="fas fa-building"></i> الحملة</label>
+                        <select id="campaignFilter">
+                            <option value="all">جميع الحملات</option>
+                            <option value="c1">الحملة الأولى</option>
+                            <option value="c2">الحملة الثانية</option>
+                            <option value="c3">الحملة الثالثة</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" id="clearFiltersBtn">
+                        <i class="fas fa-times"></i>
+                        مسح الفلاتر
+                    </button>
+                </div>
+
+                <!-- Pilgrims Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">
+                            <i class="fas fa-list"></i>
+                            قائمة الحجاج
+                            <span class="badge">15,847</span>
+                        </div>
+                        <div class="table-actions">
+                            <button class="btn-icon" title="تحديث">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn-icon" title="طباعة">
+                                <i class="fas fa-print"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="pilgrims-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAll"></th>
+                                    <th>رقم الملف</th>
+                                    <th>الاسم الكامل</th>
+                                    <th>الجنسية</th>
+                                    <th>الجنس</th>
+                                    <th>العمر</th>
+                                    <th>رقم RFID</th>
+                                    <th>الحالة</th>
+                                    <th>الحملة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pilgrimsTableBody">
+                                <!-- سيتم ملؤها ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <div class="showing-info">
+                            عرض <strong>1-50</strong> من <strong>15,847</strong> حاج
+                        </div>
+                        <div class="pagination">
+                            <button class="page-btn" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <button class="page-btn">4</button>
+                            <button class="page-btn">5</button>
+                            <span>...</span>
+                            <button class="page-btn">317</button>
+                            <button class="page-btn">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Pilgrim Modal -->
+    <div class="modal" id="pilgrimModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> إضافة حاج جديد</h2>
+                <button class="close-modal" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="pilgrimForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الاسم الأول *</label>
+                            <input type="text" required placeholder="أدخل الاسم الأول">
+                        </div>
+                        <div class="form-group">
+                            <label>الاسم الأخير *</label>
+                            <input type="text" required placeholder="أدخل الاسم الأخير">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class ="form-group">
+                            <label>رقم الهوية/الجواز *</label>
+                            <input type="text" required placeholder="أدخل رقم الهوية">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم RFID *</label>
+                            <input type="text" required placeholder="أدخل رقم RFID">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الجنسية *</label>
+                            <select required>
+                                <option value="">اختر الجنسية</option>
+                                <option value="sa">السعودية</option>
+                                <option value="eg">مصر</option>
+                                <option value="pk">باكستان</option>
+                                <option value="id">إندونيسيا</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>الجنس *</label>
+                            <select required>
+                                <option value="">اختر الجنس</option>
+                                <option value="male">ذكر</option>
+                                <option value="female">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>تاريخ الميلاد *</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الحملة *</label>
+                            <select required>
+                                <option value="">اختر الحملة</option>
+                                <option value="c1">الحملة الأولى</option>
+                                <option value="c2">الحملة الثانية</option>
+                                <option value="c3">الحملة الثالثة</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>رقم الهاتف</label>
+                            <input type="tel" placeholder="أدخل رقم الهاتف">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>ملاحظات</label>
+                            <textarea rows="3" placeholder="أضف ملاحظات إضافية..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                            إلغاء
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            حفظ البيانات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/pilgrims.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفيد - قراءة بيانات الحاج (RFID)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/rfid.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">رفـ<span>يـد</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>تتبع الحجاج</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="alerts.html" class="nav-link">
+                        <i class="fas fa-bell"></i>
+                        <span>التنبيهات</span>
+                        <span class="nav-badge">3</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="rfid.html" class="nav-link active">
+                        <i class="fas fa-id-card"></i>
+                        <span>قراءة RFID</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="pilgrims.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>إدارة الحجاج</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير والإحصائيات</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="medical.html" class="nav-link">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>الخدمات الطبية</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="translation.html" class="nav-link">
+                        <i class="fas fa-language"></i>
+                        <span>الترجمة</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">م</div>
+                    <div class="user-details">
+                        <h4>مدير النظام</h4>
+                        <span>مشرف عام</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay"></div>
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-right">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <input type="text" placeholder="بحث...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="header-left">
+                    <button class="header-btn notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="header-btn theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="header-btn" onclick="AuthUtils.logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+            <div class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">👤 بيانات الحاج (قراءة RFID)</h1>
+                    <p class="page-subtitle">واجهة الاستعلام السريع عن بيانات الحاج في نقاط التفتيش</p>
+                </div>
+                <div class="rfid-page">
+                    <div class="rfid-reader-section">
+                        <div class="rfid-reader-card">
+                            <div class="rfid-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <h3>قارئ RFID</h3>
+                            <p>قم بتمرير السوار على القارئ أو أدخل الرقم يدوياً</p>
+                            <div class="rfid-input-wrapper">
+                                <input type="text" 
+                                       id="rfidInput" 
+                                       class="rfid-input" 
+                                       placeholder="انتظار القراءة..."
+                                       autocomplete="off">
+                            </div>
+                            <button class="btn btn-primary" onclick="searchRFID()" style="margin-top: 10px;">
+                                <i class="fas fa-search"></i>
+                                بحث
+                            </button>
+                            <div class="rfid-status waiting">
+                                <i class="fas fa-hourglass-half"></i>
+                                <span>في انتظار قراءة الشريحة...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rfid-result-section">
+                        <div class="rfid-result-card">
+                            <div class="result-header">
+                                <h3><i class="fas fa-user-circle"></i> بيانات الحاج</h3>
+                            </div>
+                            <div class="result-body">
+                                <div class="no-data">
+                                    <div class="no-data-icon">
+                                        <i class="fas fa-id-card"></i>
+                                    </div>
+                                    <h4>لم يتم قراءة أي بيانات</h4>
+                                    <p>قم بتمرير سوار الحاج على القارئ لعرض البيانات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 30px;">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-lightbulb"></i> إرشادات سريعة</h3>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div class="info-item">
+                            <label>للبحث السريع</label>
+                            <span><i class="fas fa-keyboard"></i> اضغط Enter بعد إدخال الرقم</span>
+                        </div>
+                        <div class="info-item">
+                            <label>للترجمة السريعة</label>
+                            <span><i class="fas fa-keyboard"></i> Ctrl + Enter</span>
+                        </div>
+                        <div class="info-item">
+                            <label>أرقام للتجربة</label>
+                            <span><i class="fas fa-info-circle"></i> جرب: 12345 أو 12341 أو 12345 (للتصريح غير الساري)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/rfid.js"></script>
+</body>
+</html>

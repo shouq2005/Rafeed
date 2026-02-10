@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفيد - الخدمات الطبية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/medical.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">رفـ<span>يـد</span></div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>تتبع الحجاج</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="alerts.html" class="nav-link">
+                        <i class="fas fa-bell"></i>
+                        <span>التنبيهات</span>
+                        <span class="nav-badge">3</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="rfid.html" class="nav-link">
+                        <i class="fas fa-id-card"></i>
+                        <span>قراءة RFID</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="pilgrims.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>إدارة الحجاج</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير والإحصائيات</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="medical.html" class="nav-link active">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>الخدمات الطبية</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="translation.html" class="nav-link">
+                        <i class="fas fa-language"></i>
+                        <span>الترجمة</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">م</div>
+                    <div class="user-details">
+                        <h4>مدير النظام</h4>
+                        <span>مشرف عام</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="sidebar-overlay"></div>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-right">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="بحث عن حالة طبية..." id="searchInput">
+                    </div>
+                </div>
+                <div class="header-left">
+                    <button class="icon-btn theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="icon-btn notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="icon-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1><i class="fas fa-heartbeat"></i> الخدمات الطبية</h1>
+                        <p>متابعة الحالات الصحية وإدارة السجلات الطبية</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="emergencyBtn">
+                            <i class="fas fa-ambulance"></i>
+                            حالة طوارئ
+                        </button>
+                        <button class="btn btn-primary" id="addMedicalRecordBtn">
+                            <i class="fas fa-plus"></i>
+                            سجل طبي جديد
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Medical Statistics -->
+                <div class="medical-stats">
+                    <div class="med-stat-card critical">
+                        <div class="med-stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="med-stat-info">
+                            <div class="med-stat-number">5</div>
+                            <div class="med-stat-label">حالات حرجة</div>
+                            <div class="med-stat-trend danger">
+                                <i class="fas fa-arrow-up"></i> +2 اليوم
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="med-stat-card emergency">
+                        <div class="med-stat-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="med-stat-info">
+                            <div class="med-stat-number">12</div>
+                            <div class="med-stat-label">حالات طوارئ</div>
+                            <div class="med-stat-trend warning">
+                                <i class="fas fa-minus"></i> لا تغيير
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="med-stat-card observation">
+                        <div class="med-stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="med-stat-info">
+                            <div class="med-stat-number">38</div>
+                            <div class="med-stat-label">قيد الملاحظة</div>
+                            <div class="med-stat-trend info">
+                                <i class="fas fa-arrow-down"></i> -5 اليوم
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="med-stat-card stable">
+                        <div class="med-stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="med-stat-info">
+                            <div class="med-stat-number">156</div>
+                            <div class="med-stat-label">حالات مستقرة</div>
+                            <div class="med-stat-trend success">
+                                <i class="fas fa-arrow-up"></i> +12 اليوم
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-card" onclick="showEmergencyAlert()">
+                        <i class="fas fa-siren-on"></i>
+                        <span>إطلاق تنبيه طوارئ</span>
+                    </button>
+                    <button class="action-card" onclick="showAmbulanceRequest()">
+                        <i class="fas fa-ambulance"></i>
+                        <span>طلب إسعاف</span>
+                    </button>
+                    <button class="action-card" onclick="showMedicalTeams()">
+                        <i class="fas fa-user-md"></i>
+                        <span>الفرق الطبية</span>
+                    </button>
+                    <button class="action-card" onclick="showMedicalFacilities()">
+                        <i class="fas fa-hospital"></i>
+                        <span>المرافق الطبية</span>
+                    </button>
+                </div>
+
+                <!-- Medical Cases Tabs -->
+                <div class="cases-section">
+                    <div class="section-header">
+                        <div class="header-left">
+                            <h2><i class="fas fa-file-medical"></i> الحالات الطبية</h2>
+                            <button class="btn btn-outline btn-sm" onclick="refreshCases(event)" id="refreshCasesBtn">
+                                <i class="fas fa-sync-alt"></i>
+                                تحديث
+                            </button>
+                        </div>
+                        <div class="tabs">
+                            <button class="tab active" data-tab="all">الكل (211)</button>
+                            <button class="tab" data-tab="critical">حرجة (5)</button>
+                            <button class="tab" data-tab="emergency">طوارئ (12)</button>
+                            <button class="tab" data-tab="observation">ملاحظة (38)</button>
+                            <button class="tab" data-tab="stable">مستقرة (156)</button>
+                        </div>
+                    </div>
+
+                    <div class="cases-grid" id="casesGrid">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                </div>
+
+                <!-- Medical Facilities Map -->
+                <div class="facilities-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-hospital-alt"></i> المرافق الطبية القريبة</h2>
+                        <button class="btn btn-outline btn-sm" onclick="refreshFacilities(event)" id="refreshFacilitiesBtn">
+                            <i class="fas fa-sync-alt"></i>
+                            تحديث
+                        </button>
+                    </div>
+
+                    <div class="facilities-grid">
+                        <div class="facility-card">
+                            <div class="facility-icon hospital">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                            <div class="facility-info">
+                                <h3>مستشفى منى العام</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> منى - 1.2 كم</p>
+                                <div class="facility-status available">
+                                    <i class="fas fa-circle"></i> متاح - 45 سرير
+                                </div>
+                            </div>
+                            <button class="btn btn-sm" onclick="navigateToFacility('hospital-1')">
+                                <i class="fas fa-directions"></i>
+                                التوجيه
+                            </button>
+                        </div>
+
+                        <div class="facility-card">
+                            <div class="facility-icon clinic">
+                                <i class="fas fa-clinic-medical"></i>
+                            </div>
+                            <div class="facility-info">
+                                <h3>عيادة عرفات 3</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> عرفات - 0.8 كم</p>
+                                <div class="facility-status busy">
+                                    <i class="fas fa-circle"></i> مشغول - 3 أطباء
+                                </div>
+                            </div>
+                            <button class="btn btn-sm" onclick="navigateToFacility('clinic-3')">
+                                <i class="fas fa-directions"></i>
+                                التوجيه
+                            </button>
+                        </div>
+
+                        <div class="facility-card">
+                            <div class="facility-icon pharmacy">
+                                <i class="fas fa-prescription-bottle-alt"></i>
+                            </div>
+                            <div class="facility-info">
+                                <h3>صيدلية المشاعر</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> مزدلفة - 2.1 كم</p>
+                                <div class="facility-status available">
+                                    <i class="fas fa-circle"></i> متاح - 24 ساعة
+                                </div>
+                            </div>
+                            <button class="btn btn-sm" onclick="navigateToFacility('pharmacy-1')">
+                                <i class="fas fa-directions"></i>
+                                التوجيه
+                            </button>
+                        </div>
+
+                        <div class="facility-card">
+                            <div class="facility-icon emergency">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <div class="facility-info">
+                                <h3>محطة إسعاف رقم 7</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> منى - 0.5 كم</p>
+                                <div class="facility-status available">
+                                    <i class="fas fa-circle"></i> متاح - 6 سيارات
+                                </div>
+                            </div>
+                            <button class="btn btn-sm" onclick="navigateToFacility('ambulance-7')">
+                                <i class="fas fa-directions"></i>
+                                التوجيه
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Medical Record Modal -->
+    <div class="modal" id="medicalRecordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-file-medical"></i> سجل طبي جديد</h2>
+                <button class="close-modal" onclick="closeMedicalModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="medicalRecordForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>رقم ملف الحاج *</label>
+                            <input type="text" id="pilgrimId" name="pilgrimId" required placeholder="P001234">
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الحالة *</label>
+                            <select id="caseType" name="caseType" required>
+                                <option value="">اختر نوع الحالة</option>
+                                <option value="critical">حرجة</option>
+                                <option value="emergency">طوارئ</option>
+                                <option value="observation">قيد الملاحظة</option>
+                                <option value="stable">مستقرة</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الأعراض الرئيسية *</label>
+                            <input type="text" id="symptoms" name="symptoms" required placeholder="مثال: ارتفاع درجة الحرارة، صداع">
+                        </div>
+                        <div class="form-group">
+                            <label>درجة الحرارة (°C)</label>
+                            <input type="number" id="temperature" name="temperature" step="0.1" placeholder="37.5">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ضغط الدم</label>
+                            <input type="text" id="bloodPressure" name="bloodPressure" placeholder="120/80">
+                        </div>
+                        <div class="form-group">
+                            <label>نبضات القلب (bpm)</label>
+                            <input type="number" id="heartRate" name="heartRate" placeholder="75">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>التشخيص الأولي *</label>
+                            <textarea id="condition" name="condition" rows="3" required placeholder="أدخل التشخيص الأولي..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>العلاج الموصوف</label>
+                            <textarea id="treatment" name="treatment" rows="2" placeholder="الأدوية والجرعات..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>الطبيب المعالج</label>
+                            <input type="text" id="doctor" name="doctor" placeholder="د. أحمد محمد">
+                        </div>
+                        <div class="form-group">
+                            <label>المرفق الطبي</label>
+                            <input type="text" id="facility" name="facility" placeholder="اسم المرفق الطبي">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="closeMedicalModal()">
+                            إلغاء
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            حفظ السجل الطبي
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/medical.js"></script>
+</body>
+</html>
